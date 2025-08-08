@@ -1,0 +1,46 @@
+{
+  "name": "vercel-smallestai",
+  "version": "1.0.0",
+  "description": "Smallest AI ↔ Vercel AI SDK speech bridge: getSmallestAISpeechModel() for experimental_generateSpeech",
+  "keywords": [
+    "vercel-ai",
+    "ai",
+    "text-to-speech",
+    "tts",
+    "smallestai",
+    "speechmodel"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sirsho29/vercel-smallestai.git"
+  },
+  "type": "module",
+  "main": "./dist/cjs/index.cjs",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/esm/index.d.ts",
+      "import": "./dist/esm/index.js",
+      "require": "./dist/cjs/index.cjs"
+    }
+  },
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "peerDependencies": {
+    "ai": ">=3",
+    "smallestai": ">=1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "rimraf": "^6.0.1",
+    "typescript": "^5.5.4"
+  },
+  "scripts": {
+    "clean": "rimraf dist || rm -rf dist",
+    "build": "npm run clean && tsc -p tsconfig.esm.json && tsc -p tsconfig.cjs.json"
+  }
+}
